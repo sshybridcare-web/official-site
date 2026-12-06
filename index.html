@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="si" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S&amp;S Hybrid Care | Hybrid &amp; Automotive Engineering Specialists</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Sinhala', 'sans-serif'],
+          },
+          colors: {
+            slateDark: '#090d16',
+            cardDark: '#111827',
+            emeraldGlow: '#10b981',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #090d16;
+      color: #f1f5f9;
+      font-family: 'Inter', 'Noto Sans Sinhala', sans-serif;
+    }
+    .hero-grid {
+      background-image: radial-gradient(rgba(16, 185, 129, 0.14) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .glass-nav {
+      background: rgba(9, 13, 22, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .card-hover {
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      border-color: rgba(16, 185, 129, 0.55);
+      box-shadow: 0 12px 30px -10px rgba(16, 185, 129, 0.22);
+    }
+
+    /* Left-Sliding Image Strip Animation */
+    @keyframes slideLeftInfinite {
+      0% {
+        transform: translateX(0%);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+    .slide-left-track {
+      display: flex;
+      width: max-content;
+      animation: slideLeftInfinite 28s linear infinite;
+    }
+    .slide-left-wrapper:hover .slide-left-track {
+      animation-play-state: paused;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-500 selection:text-slate-950 overflow-x-hidden">
+
+  <!-- Sticky Glassmorphic Navigation -->
+  <header class="sticky top-0 z-50 glass-nav border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-3 group">
+          <div class="w-14 h-10 sm:w-16 sm:h-11 rounded-full overflow-hidden flex items-center justify-center bg-white shadow-lg shadow-emerald-500/20 border border-slate-300 shrink-0">
+            <svg viewBox="0 0 260 175" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="S&S Hybrid Care Emblem">
+              <ellipse cx="130" cy="87.5" rx="126" ry="83.5" fill="#9ca3af"/>
+              <ellipse cx="130" cy="87.5" rx="122" ry="79.5" fill="#15803d"/>
+              <ellipse cx="130" cy="87.5" rx="108" ry="66" fill="#ffffff"/>
+              <path d="M98,64 A34,34 0 0,1 162,64 L152,64 A24,24 0 0,0 108,64 Z" fill="#1e1b4b"/>
+              <g fill="#1e1b4b">
+                <rect x="126" y="24" width="8" height="8" rx="1"/>
+                <rect x="108" y="29" width="8" height="8" rx="1" transform="rotate(-25 112 33)"/>
+                <rect x="144" y="29" width="8" height="8" rx="1" transform="rotate(25 148 33)"/>
+                <rect x="94" y="42" width="8" height="8" rx="1" transform="rotate(-50 98 46)"/>
+                <rect x="158" y="42" width="8" height="8" rx="1" transform="rotate(50 162 46)"/>
+              </g>
+              <g transform="rotate(-42 130 56)">
+                <rect x="126" y="18" width="8" height="44" rx="3" fill="#dc2626"/>
+                <circle cx="130" cy="58" r="8" fill="#dc2626"/>
+                <circle cx="130" cy="58" r="3" fill="#ffffff"/>
+                <path d="M122,14 A9,9 0 1,0 138,14 L134,21 L126,21 Z" fill="#dc2626"/>
+              </g>
+              <text x="68" y="58" font-size="11" fill="#1e1b4b" text-anchor="middle">★ ★ ★</text>
+              <text x="192" y="58" font-size="11" fill="#1e1b4b" text-anchor="middle">★ ★ ★</text>
+              <text x="130" y="92" text-anchor="middle" font-family="Inter, sans-serif" font-weight="900" font-style="italic" font-size="25">
+                <tspan fill="#dc2626">S&amp;S </tspan><tspan fill="#1e1b4b">Hybrid Care</tspan>
+              </text>
+              <text x="130" y="116" text-anchor="middle" font-family="Inter, sans-serif" font-weight="900" font-style="italic" font-size="19" fill="#0f172a">077 170 41 60</text>
+            </svg>
+          </div>
+          <div>
+            <span class="block text-base sm:text-xl font-extrabold tracking-tight text-white group-hover:text-emerald-400 transition">
+              S&amp;S HYBRID CARE
+            </span>
+            <span class="block text-[10px] sm:text-[11px] uppercase tracking-wider text-emerald-400 font-semibold">
+              Eluwila • Alubomulla • Panadura
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Menu -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+          <a href="#services" class="hover:text-emerald-400 transition">Services</a>
+          <a href="#why-us" class="hover:text-emerald-400 transition">Why Choose Us</a>
+          <a href="#booking" class="hover:text-emerald-400 transition">Job Appointment</a>
+          <a href="#contact" class="hover:text-emerald-400 transition">Contact</a>
+        </nav>
+
+        <!-- Action Buttons -->
+        <div class="hidden sm:flex items-center gap-2.5">
+          <a href="tel:+94771704160" class="px-3 py-2 rounded-xl border border-slate-700 hover:border-emerald-500/60 text-xs font-semibold text-slate-200 transition">
+            📞 077 170 4160
+          </a>
+          <a href="#booking" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm shadow-lg shadow-emerald-500/25 transition">
+            Book Appointment
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-slate-200">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-800 bg-slate-950/95 px-4 pt-3 pb-5 space-y-2">
+      <a href="#services" class="block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-slate-800">🛠️ Services (සේවාවන්)</a>
+      <a href="#why-us" class="block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-slate-800">⚡ Why Choose Us</a>
+      <a href="#booking" class="block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-slate-800">📅 Job Appointment</a>
+      <a href="#contact" class="block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-slate-800">📞 Contact &amp; Location</a>
+      <div class="pt-2 grid grid-cols-2 gap-2">
+        <a href="tel:+94771704160" class="text-center py-2.5 rounded-xl border border-slate-700 text-slate-200 font-bold text-xs">
+          📞 077 170 4160
+        </a>
+        <a href="tel:+94743364160" class="text-center py-2.5 rounded-xl border border-emerald-500/40 text-emerald-400 font-bold text-xs">
+          📞 074 336 4160
+        </a>
+      </div>
+      <a href="#booking" class="block text-center py-3 rounded-xl bg-emerald-500 text-slate-950 font-bold text-sm mt-2">
+        📲 Book Job Appointment
+      </a>
+    </div>
+  </header>
+
+  <!-- Top Left-Sliding Promo Images Strip -->
+  <section aria-label="S&S Hybrid Care Promotions Slider" class="pt-4 sm:pt-6 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="rounded-2xl bg-slate-900/90 border border-slate-800/90 p-3 sm:p-4 shadow-xl overflow-hidden">
+      <div class="flex items-center justify-between px-1 pb-2.5">
+        <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-emerald-400">
+          ⚡ Latest Offers &amp; Updates • Hover to Pause
+        </span>
+        <span class="text-[11px] text-slate-400 font-medium">← Sliding Left</span>
+      </div>
+
+      <div class="slide-left-wrapper overflow-hidden">
+        <div class="slide-left-track gap-4">
+          <!-- Set 1 -->
+          <div class="flex gap-4 shrink-0">
+            <a href="https://web.facebook.com/photo/?fbid=1370114728632009&set=pb.100069004833311.-2207520000" target="_blank" rel="noopener noreferrer" class="w-48 sm:w-60 h-64 sm:h-72 rounded-xl overflow-hidden border border-slate-700/80 hover:border-emerald-500/60 bg-slate-950 shrink-0 transition">
+              <img src="./780981546_1370114731965342_1680653018041877988_n.jpg" alt="Senior Technician Hiring Panadura Branch" class="w-full h-full object-cover" />
+            </a>
+            <a href="https://web.facebook.com/photo/?fbid=1342673981376084&set=pb.100069004833311.-2207520000" target="_blank" rel="noopener noreferrer" class="w-48 sm:w-60 h-64 sm:h-72 rounded-xl overflow-hidden border border-slate-700/80 hover:border-emerald-500/60 bg-slate-950 shrink-0 transition">
+              <img src="./752150893_1342673984709417_7111936028045251664_n.jpg" alt="Engine Oil Service Special Offer" class="w-full h-full object-cover" />
+            </a>
+            <a href="https://web.facebook.com/photo/?fbid=1337061248604024&set=pb.100069004833311.-2207520000" target="_blank" rel="noopener noreferrer" class="w-48 sm:w-60 h-64 sm:h-72 rounded-xl overflow-hidden border border-slate-700/80 hover:border-emerald-500/60 bg-slate-950 shrink-0 transition">
+              <img src="./744184672_1337061255270690_7165386223332557115_n.jpg" alt="Tune Up Offer 7500" class="w-full h-full object-cover" />
+            </a>
+            <a href="https://web.facebook.com/photo/?fbid=1335645442078938&set=pb.100069004833311.-2207520000" target="_blank" rel="noopener noreferrer" class="w-48 sm:w-60 h-64 sm:h-72 rounded-xl overflow-hidden border border-slate-700/80 hover:border-emerald-500/60 bg-slate-950 shrink-0 transition">
+              <img src="./745084784_1335645448745604_3305980363889303021_n.jpg" alt="Outlander Hybrid Battery Brand New" class="w-full h-full object-cover" />
+            </a>
+          </div>
+
+          <!-- Set 2 (Duplicate for Seamless Infinite Left Slide) -->
+          <div class="flex gap-4 shrink-0" aria-hidden="true">
+            <a href="https://web.facebook.com/photo/?fbid=1370114728632009&set=pb.100069004833311.-2207520000" target="_blank" rel="noopener noreferrer" tabindex="-1" class="w-48 sm:w-60 h-64 sm:h-72 rounded-xl overflow-hidden border border-slate-700/80 hover:border-emerald-500/60 bg-slate-950 shrink-0 transition">
+              <img src="./780981546_1370114731965342_1680653018041877988_n.jpg" alt="" class="w-full h-full object-cover" />
+            </a>
+            <a href="https://web.facebook.com/photo/?fbid=1342673981376084&set=pb.100069004833311.-2207520000" target="_blank" rel="noopener noreferrer" tabindex="-1" class="w-48 sm:w-60 h-64 sm:h-72 rounded-xl overflow-hidden border border-slate-700/80 hover:border-emerald-500/60 bg-slate-950 shrink-0 transition">
+              <img src="./752150893_1342673984709417_7111936028045251664_n.jpg" alt="" class="w-full h-full object-cover" />
+            </a>
+            <a href="https://web.facebook.com/photo/?fbid=1337061248604024&set=pb.100069004833311.-2207520000" target="_blank" rel="noopener noreferrer" tabindex="-1" class="w-48 sm:w-60 h-64 sm:h-72 rounded-xl overflow-hidden border border-slate-700/80 hover:border-emerald-500/60 bg-slate-950 shrink-0 transition">
+              <img src="./744184672_1337061255270690_7165386223332557115_n.jpg" alt="" class="w-full h-full object-cover" />
+            </a>
+            <a href="https://web.facebook.com/photo/?fbid=1335645442078938&set=pb.100069004833311.-2207520000" target="_blank" rel="noopener noreferrer" tabindex="-1" class="w-48 sm:w-60 h-64 sm:h-72 rounded-xl overflow-hidden border border-slate-700/80 hover:border-emerald-500/60 bg-slate-950 shrink-0 transition">
+              <img src="./745084784_1335645448745604_3305980363889303021_n.jpg" alt="" class="w-full h-full object-cover" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Top Official S&S Hybrid Care Profile Cover Banner -->
+  <section aria-label="S&S Hybrid Care Official Cover" class="relative pt-5 sm:pt-7 pb-2 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/60 border border-emerald-500/35 p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+      <div class="absolute -right-12 -top-12 w-56 h-56 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -left-12 -bottom-12 w-48 h-48 bg-teal-500/10 rounded-full blur-2xl pointer-events-none"></div>
+
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 relative">
+        <!-- Left: Official Oval Emblem + Page Identity -->
+        <div class="flex flex-col sm:flex-row items-center gap-6">
+          <div class="w-56 sm:w-64 shrink-0 drop-shadow-[0_10px_25px_rgba(16,185,129,0.22)]">
+            <svg viewBox="0 0 360 245" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="S&S Hybrid Care Official Logo">
+              <defs>
+                <path id="topArcPath" d="M 62,102 A 118,74 0 0,1 298,102" />
+                <path id="bottomArcPath" d="M 55,148 A 128,82 0 0,0 305,148" />
+              </defs>
+              <ellipse cx="180" cy="122.5" rx="175" ry="117" fill="#9ca3af" />
+              <ellipse cx="180" cy="122.5" rx="170" ry="112" fill="#15803d" />
+              <ellipse cx="180" cy="122.5" rx="151" ry="93" fill="#ffffff" />
+              <text font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700" font-style="italic" fill="#111827" letter-spacing="0.4">
+                <textPath href="#topArcPath" startOffset="50%" text-anchor="middle">Vehicle Maintained By</textPath>
+              </text>
+              <g fill="#1e1b4b">
+                <path d="M 136,92 A 44,44 0 0,1 224,92 L 210,92 A 30,30 0 0,0 150,92 Z" />
+                <rect x="175" y="38" width="10" height="11" rx="1.5" />
+                <rect x="152" y="44" width="10" height="11" rx="1.5" transform="rotate(-25 157 49.5)" />
+                <rect x="198" y="44" width="10" height="11" rx="1.5" transform="rotate(25 203 49.5)" />
+                <rect x="134" y="60" width="10" height="11" rx="1.5" transform="rotate(-52 139 65.5)" />
+                <rect x="216" y="60" width="10" height="11" rx="1.5" transform="rotate(52 221 65.5)" />
+              </g>
+              <g transform="rotate(-44 180 82)">
+                <rect x="174.5" y="32" width="11" height="58" rx="4" fill="#dc2626" />
+                <circle cx="180" cy="86" r="11" fill="#dc2626" />
+                <circle cx="180" cy="86" r="4.2" fill="#ffffff" />
+                <path d="M 169,25 A 13,13 0 1,0 191,25 L 185.5,35 L 174.5,35 Z" fill="#dc2626" />
+              </g>
+              <text x="96" y="84" font-size="14" fill="#1e1b4b" text-anchor="middle" letter-spacing="3">★★★</text>
+              <text x="264" y="84" font-size="14" fill="#1e1b4b" text-anchor="middle" letter-spacing="3">★★★</text>
+              <text x="180" y="128" text-anchor="middle" font-family="Inter, Georgia, serif" font-weight="900" font-style="italic" font-size="33" letter-spacing="-0.5">
+                <tspan fill="#dc2626">S&amp;S </tspan><tspan fill="#1e1b4b">Hybrid Care</tspan>
+              </text>
+              <text x="180" y="161" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="900" font-style="italic" font-size="26" fill="#0f172a" letter-spacing="0.5">
+                077 170 41 60
+              </text>
+              <text font-family="Inter, Arial, sans-serif" font-size="14.5" font-weight="700" font-style="italic" fill="#111827" letter-spacing="0.3">
+                <textPath href="#bottomArcPath" startOffset="50%" text-anchor="middle">Horana Rd, Eluwila, Panadura.</textPath>
+              </text>
+            </svg>
+          </div>
+
+          <div class="text-center sm:text-left space-y-2.5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-500/15 border border-blue-400/30 text-blue-300 text-xs font-semibold">
+              <span>📘 Official Page</span>
+              <span>•</span>
+              <span>Product / Service</span>
+            </div>
+
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+              S&amp;S hybrid care
+            </h2>
+
+            <p class="text-sm sm:text-base font-bold text-emerald-400">
+              2.4K followers <span class="text-slate-500 mx-1.5">•</span> 210 following
+            </p>
+
+            <p class="text-xs sm:text-sm text-slate-300 flex items-start justify-center sm:justify-start gap-1.5 leading-snug">
+              <span class="text-emerald-400 shrink-0">📍</span>
+              <span>12/B/2, Horana Road, Alubomulla, Eluwila, Panadura.</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Direct Contact & Appointment Action Cards -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-3.5 lg:min-w-[320px] xl:min-w-[440px]">
+          <a href="tel:+94771704160" class="flex items-center justify-between gap-4 p-4 rounded-2xl bg-slate-950/90 border border-slate-800 hover:border-emerald-500/60 transition">
+            <div>
+              <span class="block text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Workshop Hotline</span>
+              <span class="text-base sm:text-lg font-extrabold text-white mt-0.5 block">077 170 4160</span>
+            </div>
+            <span class="px-3 py-1.5 rounded-xl bg-slate-800 text-emerald-400 text-xs font-bold shrink-0">Call →</span>
+          </a>
+
+          <a href="#booking" class="flex items-center justify-between gap-4 p-4 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 hover:bg-emerald-500/25 transition">
+            <div>
+              <span class="block text-[11px] uppercase tracking-wider text-emerald-300 font-semibold">WhatsApp Appointment</span>
+              <span class="text-base sm:text-lg font-extrabold text-emerald-400 mt-0.5 block">074 336 4160</span>
+            </div>
+            <span class="px-3 py-1.5 rounded-xl bg-emerald-500 text-slate-950 text-xs font-bold shrink-0">Book →</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hero Section -->
+  <section id="home" class="relative hero-grid overflow-hidden border-b border-slate-800/70">
+    <div class="absolute -top-24 -left-24 w-96 h-96 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute top-1/2 -right-24 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20 relative">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs sm:text-sm font-semibold">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            Panadura's Trusted Hybrid &amp; Automotive Care Center
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+            Advanced <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300">Hybrid &amp; EFI</span> Diagnostics &amp; Repair
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+            ඔබගේ Hybrid සහ නවීන මෝටර් රථයේ <strong>Battery, Inverter, ABS, Engine Tune-up</strong> සහ සියලුම නඩත්තු කටයුතු නවීන Computerized Scanners සහ Live WhatsApp Photo/Video Updates සමඟ විශ්වාසනීයව සිදු කරගන්න.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+            <a href="#booking" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-base shadow-xl shadow-emerald-500/25 transition">
+              <span>📅 Book Job Appointment</span>
+            </a>
+            <a href="tel:+94771704160" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-slate-800/90 hover:bg-slate-800 border border-slate-700 hover:border-emerald-500/50 text-white font-semibold text-base transition">
+              <span>📞 Hotline: 077 170 4160</span>
+            </a>
+          </div>
+
+          <!-- Trust Metrics -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-800/80">
+            <div>
+              <p class="text-2xl sm:text-3xl font-extrabold text-emerald-400">2.4K+</p>
+              <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Community Followers</p>
+            </div>
+            <div>
+              <p class="text-2xl sm:text-3xl font-extrabold text-white">Live</p>
+              <p class="text-xs sm:text-sm text-slate-400 mt-0.5">WhatsApp Photo Updates</p>
+            </div>
+            <div>
+              <p class="text-2xl sm:text-3xl font-extrabold text-emerald-400">100%</p>
+              <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Computerized Scan</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right AutoPulse Live Telemetry Card -->
+        <div class="lg:col-span-6">
+          <div class="rounded-3xl bg-slate-900/95 border border-slate-800 p-6 sm:p-7 shadow-2xl space-y-5">
+            <!-- Telemetry Header -->
+            <div class="flex items-center justify-between gap-3 pb-4 border-b border-slate-800">
+              <div class="flex items-center gap-2.5">
+                <span class="w-3 h-3 rounded-full bg-emerald-400 shadow-[0_0_10px_#10b981]"></span>
+                <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-white">
+                  AUTOPULSE LIVE TELEMETRY
+                </span>
+              </div>
+              <span class="px-3 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[11px] sm:text-xs font-extrabold uppercase tracking-wider">
+                HV SYSTEM READY
+              </span>
+            </div>
+
+            <!-- Mechanic Engine Bay Image -->
+            <div class="rounded-2xl overflow-hidden border border-slate-800 bg-slate-950 aspect-[16/10]">
+              <img
+                src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1000&q=80"
+                onerror="this.onerror=null;this.src='https://placehold.co/900x540/0f172a/10b981?text=S%26S+Hybrid+Care+Diagnostics';"
+                alt="Hybrid Vehicle Engine & HV Diagnostics"
+                class="w-full h-full object-cover"
+              />
+            </div>
+
+            <!-- Live Diagnostic Rows -->
+            <div class="space-y-3">
+              <div class="flex items-center justify-between px-4 py-3 rounded-xl bg-slate-950/90 border border-slate-800/90">
+                <span class="text-xs sm:text-sm text-slate-400 font-medium">Hybrid Battery Cell Balance</span>
+                <span class="text-xs sm:text-sm font-extrabold text-emerald-400">Optimal (&Delta;V &lt; 0.08V)</span>
+              </div>
+              <div class="flex items-center justify-between px-4 py-3 rounded-xl bg-slate-950/90 border border-slate-800/90">
+                <span class="text-xs sm:text-sm text-slate-400 font-medium">Inverter Cooling &amp; Isolation</span>
+                <span class="text-xs sm:text-sm font-extrabold text-emerald-400">Verified Pass &#10003;</span>
+              </div>
+              <div class="flex items-center justify-between px-4 py-3 rounded-xl bg-slate-950/90 border border-slate-800/90">
+                <span class="text-xs sm:text-sm text-slate-400 font-medium">Supported Brands</span>
+                <span class="text-xs sm:text-sm font-extrabold text-white">Toyota &bull; Honda &bull; Nissan &bull; Suzuki</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Grid -->
+  <section id="services" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+      <span class="text-emerald-400 font-bold text-xs uppercase tracking-widest">Our Expertise • අපගේ සේවාවන්</span>
+      <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-2">
+        Specialized Hybrid &amp; Mechanical Services
+      </h2>
+      <p class="text-slate-400 text-sm sm:text-base mt-3">
+        ඕනෑම සේවාවක් තෝරාගෙන කෙලින්ම Online Appointment එකක් වෙන් කරගන්න.
+      </p>
+    </div>
+
+    <div id="servicesGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Service 1 -->
+      <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-6 card-hover flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-white">Hybrid Battery Reconditioning &amp; Replacement</h3>
+          <p class="text-xs text-emerald-400 font-medium mt-1">Hybrid බැටරි පරීක්ෂාව සහ අලුත්වැඩියාව</p>
+          <p class="text-sm text-slate-400 mt-3 leading-relaxed">
+            Deep-cycle cell balancing, weak module replacement, cooling fan service, and brand-new HV battery pack installations with warranty.
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between">
+          <span class="text-xs text-slate-400">Prius • Aqua • Vezel • Fit • Axio</span>
+          <button type="button" onclick="quickBookService('Hybrid Battery Reconditioning & Replacement')" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500 text-emerald-400 hover:text-slate-950 font-semibold text-xs transition">
+            Book Now →
+          </button>
+        </div>
+      </div>
+
+      <!-- Service 2 -->
+      <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-6 card-hover flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-white">Inverter &amp; HV System Repair</h3>
+          <p class="text-xs text-emerald-400 font-medium mt-1">Inverter සහ High-Voltage පද්ධති අලුත්වැඩියාව</p>
+          <p class="text-sm text-slate-400 mt-3 leading-relaxed">
+            Inverter IPM module diagnostics, water pump replacement, HV cable insulation testing, and DC-DC converter fault resolution.
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between">
+          <span class="text-xs text-slate-400">HV Certified Techs</span>
+          <button type="button" onclick="quickBookService('Inverter & HV System Repair')" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500 text-emerald-400 hover:text-slate-950 font-semibold text-xs transition">
+            Book Now →
+          </button>
+        </div>
+      </div>
+
+      <!-- Service 3 -->
+      <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-6 card-hover flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-white">Engine Tune-up &amp; EFI Scanning</h3>
+          <p class="text-xs text-emerald-400 font-medium mt-1">Engine Tune-up සහ පරිගණක පරීක්ෂාව</p>
+          <p class="text-sm text-slate-400 mt-3 leading-relaxed">
+            EGR valve &amp; intake manifold decarbonizing, fuel injector cleaning, spark plug replacement, and OEM-level ECU fault code diagnostics.
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between">
+          <span class="text-xs text-slate-400">Fuel Economy Boost</span>
+          <button type="button" onclick="quickBookService('Engine Tune-up & EFI Scanning')" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500 text-emerald-400 hover:text-slate-950 font-semibold text-xs transition">
+            Book Now →
+          </button>
+        </div>
+      </div>
+
+      <!-- Service 4 -->
+      <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-6 card-hover flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-white">ABS &amp; Brake Actuator Service</h3>
+          <p class="text-xs text-emerald-400 font-medium mt-1">ABS පද්ධතිය සහ තිරිංග අලුත්වැඩියාව</p>
+          <p class="text-sm text-slate-400 mt-3 leading-relaxed">
+            Hybrid regenerative brake calibration, ABS accumulator/actuator replacement, brake fluid bleeding, and pad/rotor servicing.
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between">
+          <span class="text-xs text-slate-400">Safety First</span>
+          <button type="button" onclick="quickBookService('ABS & Brake Actuator Service')" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500 text-emerald-400 hover:text-slate-950 font-semibold text-xs transition">
+            Book Now →
+          </button>
+        </div>
+      </div>
+
+      <!-- Service 5 -->
+      <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-6 card-hover flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-white">Full Periodic Maintenance &amp; Oil Service</h3>
+          <p class="text-xs text-emerald-400 font-medium mt-1">සම්පූර්ණ වාහන නඩත්තුව සහ Oil Service</p>
+          <p class="text-sm text-slate-400 mt-3 leading-relaxed">
+            0W-16 / 0W-20 Hybrid-grade synthetic engine oils, ATF/CVT fluid changes, suspension &amp; underbody 40-point inspection.
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between">
+          <span class="text-xs text-slate-400">Genuine Filters</span>
+          <button type="button" onclick="quickBookService('Full Periodic Maintenance & Oil Service')" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500 text-emerald-400 hover:text-slate-950 font-semibold text-xs transition">
+            Book Now →
+          </button>
+        </div>
+      </div>
+
+      <!-- Service 6 -->
+      <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-6 card-hover flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-white">A/C &amp; Dual-Clutch (DCT) Diagnostics</h3>
+          <p class="text-xs text-emerald-400 font-medium mt-1">Hybrid A/C සහ DCT ගියර් පද්ධති සේවාව</p>
+          <p class="text-sm text-slate-400 mt-3 leading-relaxed">
+            Electric compressor servicing, ND-Oil 11 gas charging, Honda i-DCD clutch actuator calibration, and auto-electrical wiring repairs.
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between">
+          <span class="text-xs text-slate-400">Precision Calibration</span>
+          <button type="button" onclick="quickBookService('A/C & Dual-Clutch (DCT) Diagnostics')" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500 text-emerald-400 hover:text-slate-950 font-semibold text-xs transition">
+            Book Now →
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section id="why-us" class="py-16 sm:py-24 bg-slate-900/50 border-y border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-5 space-y-4">
+          <span class="text-emerald-400 font-bold text-xs uppercase tracking-widest">Why S&amp;S Hybrid Care</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white leading-tight">
+            Transparent Repairs with Real-Time Photo &amp; Video Proof
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+            වාහනය අලුත්වැඩියා කරන සෑම පියවරකදීම (Intake Condition, Replaced Parts, Live Progress Updates) ඔබගේ WhatsApp අංකයට සජීවීව ඡායාරූප සහ විස්තර එවනු ලැබේ.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 grid sm:grid-cols-2 gap-5">
+          <div class="rounded-2xl bg-slate-950/70 border border-slate-800 p-5">
+            <div class="text-emerald-400 font-extrabold text-lg mb-1">01. Live WhatsApp Updates</div>
+            <p class="text-sm text-slate-400">
+              ගලවන ලද පැරණි කොටස් සහ අලුතින් දමන කොටස් වල ඡායාරූප සමඟ සම්පූර්ණ Job Update Post එකක් කෙලින්ම ඔබේ WhatsApp වෙත.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-slate-950/70 border border-slate-800 p-5">
+            <div class="text-emerald-400 font-extrabold text-lg mb-1">02. Accurate Fault Finding</div>
+            <p class="text-sm text-slate-400">
+              අනුමාන මත කොටස් මාරු නොකර, Live Data Stream සහ Oscilloscope පරීක්ෂාවෙන් නිවැරදි දෝෂය පමණක් හඳුනා ගැනීම.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-slate-950/70 border border-slate-800 p-5">
+            <div class="text-emerald-400 font-extrabold text-lg mb-1">03. Clear Itemized Billing</div>
+            <p class="text-sm text-slate-400">
+              අමතර කොටස් සහ සේවා ගාස්තු පැහැදිලිව සඳහන් Digital Quotation සහ Job Invoice පහසුකම්.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-slate-950/70 border border-slate-800 p-5">
+            <div class="text-emerald-400 font-extrabold text-lg mb-1">04. Complete Vehicle History</div>
+            <p class="text-sm text-slate-400">
+              ඔබගේ වාහනයේ සියලුම පැරණි සේවා වාර්තා සහ Battery Health දත්ත අපගේ AutoPulse පද්ධතියේ සුරක්ෂිතව පවතී.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Online Appointment Booking Section -->
+  <section id="booking" class="py-16 sm:py-24">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-emerald-400 font-bold text-xs uppercase tracking-widest">Direct WhatsApp Booking</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-2">
+          Book a Job Appointment
+        </h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-2">
+          පහත විස්තර පුරවා කෙලින්ම අපගේ WhatsApp අංකයට (<strong class="text-emerald-400">074 336 4160</strong>) ඔබගේ Job Appointment පණිවිඩය යොමු කරන්න.
+        </p>
+      </div>
+
+      <div class="rounded-2xl bg-slate-950 border border-slate-800 p-6 sm:p-8 shadow-2xl">
+        <form id="bookingForm" class="space-y-5">
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="bkName" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
+                Customer Name (පාරිභෝගිකයාගේ නම) *
+              </label>
+              <input id="bkName" type="text" required placeholder="e.g. Kasun Perera" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 focus:border-emerald-500 focus:outline-none text-white text-sm" />
+            </div>
+            <div>
+              <label for="bkPhone" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
+                Customer Phone Number *
+              </label>
+              <input id="bkPhone" type="tel" required placeholder="e.g. 077 123 4567" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 focus:border-emerald-500 focus:outline-none text-white text-sm" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="bkVehicleNo" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
+                Vehicle Number (වාහන අංකය) *
+              </label>
+              <input id="bkVehicleNo" type="text" required placeholder="e.g. WP CAB-1234" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 focus:border-emerald-500 focus:outline-none text-white text-sm uppercase" />
+            </div>
+            <div>
+              <label for="bkModel" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
+                Vehicle Brand &amp; Model *
+              </label>
+              <input id="bkModel" type="text" required placeholder="e.g. Toyota Prius ZVW30 / Honda Vezel" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 focus:border-emerald-500 focus:outline-none text-white text-sm" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-5">
+            <div>
+              <label for="bkService" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
+                Required Service *
+              </label>
+              <select id="bkService" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 focus:border-emerald-500 focus:outline-none text-white text-sm">
+                <option value="Hybrid Battery Reconditioning & Replacement">Hybrid Battery Reconditioning &amp; Replacement</option>
+                <option value="Inverter & HV System Repair">Inverter &amp; HV System Repair</option>
+                <option value="Engine Tune-up & EFI Scanning">Engine Tune-up &amp; EFI Scanning</option>
+                <option value="ABS & Brake Actuator Service">ABS &amp; Brake Actuator Service</option>
+                <option value="Full Periodic Maintenance & Oil Service">Full Periodic Maintenance &amp; Oil Service</option>
+                <option value="A/C & Dual-Clutch (DCT) Diagnostics">A/C &amp; Dual-Clutch (DCT) Diagnostics</option>
+                <option value="General Checkup / Warning Light Scan">General Checkup / Warning Light Scan</option>
+              </select>
+            </div>
+            <div>
+              <label for="bkDate" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
+                Preferred Date *
+              </label>
+              <input id="bkDate" type="date" required class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 focus:border-emerald-500 focus:outline-none text-white text-sm" />
+            </div>
+            <div>
+              <label for="bkTime" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
+                Preferred Time *
+              </label>
+              <input id="bkTime" type="time" value="09:00" required class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 focus:border-emerald-500 focus:outline-none text-white text-sm" />
+            </div>
+          </div>
+
+          <div>
+            <label for="bkFault" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
+              Fault Description / Notes (වාහනයේ දෝෂය පිළිබඳ විස්තර)
+            </label>
+            <textarea id="bkFault" rows="3" placeholder="Check Hybrid System warning light, battery cooling issue, or routine service notes..." class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 focus:border-emerald-500 focus:outline-none text-white text-sm"></textarea>
+          </div>
+
+          <div id="bookingFeedbackBox" class="hidden rounded-xl p-4 bg-emerald-500/10 border border-emerald-500/30 text-sm text-emerald-300"></div>
+
+          <button type="submit" class="w-full py-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-base shadow-xl shadow-emerald-500/20 transition flex items-center justify-center gap-2">
+            <span>📲 Send Appointment to WhatsApp (074 336 4160)</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Customer Feedback & Social Proof Banner -->
+  <section class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="rounded-3xl bg-gradient-to-r from-emerald-950/80 via-slate-900 to-teal-950/80 border border-emerald-500/30 p-7 sm:p-10 text-center space-y-5">
+      <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-bold uppercase tracking-wider">
+        Customer Community &amp; Reviews
+      </span>
+      <h3 class="text-2xl sm:text-3xl font-extrabold text-white">
+        💬 අප ආයතනය ගැන ඔබගේ අදහස් අපට එවන්න!
+      </h3>
+      <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto">
+        S&amp;S Hybrid Care වෙතින් සේවාව ලබාගත් ඔබගේ අත්දැකීම්, යෝජනා සහ අදහස් අපගේ WhatsApp, Google Review, Facebook සහ TikTok පිටු හරහා අප සමඟ බෙදාගන්න.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-3.5 pt-2">
+        <a href="https://share.google/o5T8wUSiY1gwrd7Rn" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-white text-slate-950 hover:bg-slate-200 font-bold text-sm transition">
+          ⭐ Google Review දෙන්න
+        </a>
+        <a href="https://www.facebook.com/share/1A59myQxXt/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm transition">
+          📘 Facebook Page
+        </a>
+        <a href="https://www.tiktok.com/@sasanka.sandeepa0?_r=1&_t=ZS-9BwVbYyWCF0" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-bold text-sm transition">
+          🎵 TikTok Videos
+        </a>
+        <button type="button" onclick="sendDirectFeedbackWhatsApp()" class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition">
+          💬 WhatsApp Feedback
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact" class="bg-slate-950 border-t border-slate-800/90 pt-12 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-3 gap-8 pb-10 border-b border-slate-800/80">
+        <div>
+          <div class="flex items-center gap-3">
+            <div class="w-14 h-10 rounded-full overflow-hidden bg-white border border-slate-300 shrink-0">
+              <svg viewBox="0 0 260 175" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <ellipse cx="130" cy="87.5" rx="126" ry="83.5" fill="#9ca3af"/>
+                <ellipse cx="130" cy="87.5" rx="122" ry="79.5" fill="#15803d"/>
+                <ellipse cx="130" cy="87.5" rx="108" ry="66" fill="#ffffff"/>
+                <path d="M98,64 A34,34 0 0,1 162,64 L152,64 A24,24 0 0,0 108,64 Z" fill="#1e1b4b"/>
+                <g transform="rotate(-42 130 56)">
+                  <rect x="126" y="18" width="8" height="44" rx="3" fill="#dc2626"/>
+                  <circle cx="130" cy="58" r="8" fill="#dc2626"/>
+                  <circle cx="130" cy="58" r="3" fill="#ffffff"/>
+                  <path d="M122,14 A9,9 0 1,0 138,14 L134,21 L126,21 Z" fill="#dc2626"/>
+                </g>
+                <text x="130" y="92" text-anchor="middle" font-family="Inter, sans-serif" font-weight="900" font-style="italic" font-size="25">
+                  <tspan fill="#dc2626">S&amp;S </tspan><tspan fill="#1e1b4b">Hybrid Care</tspan>
+                </text>
+                <text x="130" y="116" text-anchor="middle" font-family="Inter, sans-serif" font-weight="900" font-style="italic" font-size="19" fill="#0f172a">077 170 41 60</text>
+              </svg>
+            </div>
+            <div>
+              <span class="block text-lg font-extrabold text-white">S&amp;S HYBRID CARE</span>
+              <span class="block text-xs text-emerald-400 font-semibold">2.4K Followers • Product / Service</span>
+            </div>
+          </div>
+          <p class="text-sm text-slate-400 mt-3 leading-relaxed">
+            📍 <strong class="text-slate-200">12/B/2, Horana Road, Alubomulla, Eluwila, Panadura.</strong><br />
+            Sri Lanka's dedicated Hybrid Battery, Inverter, EFI Diagnostic, and Complete Automotive Care Center.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-bold uppercase tracking-wider text-white mb-3">Contact &amp; Quick Links</h4>
+          <ul class="space-y-2 text-sm text-slate-400">
+            <li><a href="#services" class="hover:text-emerald-400 transition">Hybrid &amp; Mechanical Services</a></li>
+            <li><a href="#booking" class="hover:text-emerald-400 transition">Book Job Appointment</a></li>
+            <li><a href="tel:+94771704160" class="text-slate-200 font-semibold hover:text-emerald-400 transition">📞 Workshop Hotline: 077 170 4160</a></li>
+            <li><a href="tel:+94743364160" class="text-emerald-400 font-semibold hover:text-emerald-300 transition">📲 WhatsApp Appointments: 074 336 4160</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-bold uppercase tracking-wider text-white mb-3">Connect With Us</h4>
+          <ul class="space-y-2.5 text-sm text-slate-300">
+            <li>
+              <a href="https://www.facebook.com/share/1A59myQxXt/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition">
+                🔗 Facebook: S&amp;S Hybrid Care
+              </a>
+            </li>
+            <li>
+              <a href="https://share.google/o5T8wUSiY1gwrd7Rn" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition">
+                🔗 Google Profile &amp; Reviews
+              </a>
+            </li>
+            <li>
+              <a href="https://www.tiktok.com/@sasanka.sandeepa0?_r=1&_t=ZS-9BwVbYyWCF0" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition">
+                🔗 TikTok: @sasanka.sandeepa0
+              </a>
+            </li>
+          </ul>
+          <p class="text-xs text-emerald-400 mt-3">
+            💬 අප ආයතනය ගැන ඔබගේ අදහස් WhatsApp හරහා අපට එවන්න.
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-3">
+        <p>© <span id="yearNow"></span> S&amp;S Hybrid Care. All Rights Reserved.</p>
+        <p>Powered by At Develop 071 10 94 820</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Fixed Workshop WhatsApp Number (0743364160 -> 94743364160)
+    const WORKSHOP_WA_NUMBER = '94743364160';
+
+    // Set current year & default booking date
+    document.getElementById('yearNow').textContent = new Date().getFullYear();
+    const bkDateInput = document.getElementById('bkDate');
+    if (bkDateInput) {
+      bkDateInput.value = new Date().toISOString().split('T')[0];
+    }
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      mobileMenu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+    }
+
+    // Quick-Book Helper from Service Cards
+    function quickBookService(serviceName) {
+      const sel = document.getElementById('bkService');
+      if (sel) {
+        sel.value = serviceName;
+      }
+      const bookingSection = document.getElementById('booking');
+      if (bookingSection) {
+        bookingSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // Official Links & Feedback Footer
+    const SOCIAL_FOOTER_LINKS = [
+      '🔗 https://www.facebook.com/share/1A59myQxXt/?mibextid=wwXIfr',
+      '🔗 https://share.google/o5T8wUSiY1gwrd7Rn',
+      '🔗 https://www.tiktok.com/@sasanka.sandeepa0?_r=1&_t=ZS-9BwVbYyWCF0',
+      '',
+      '💬 අප ආයතනය ගැන ඔබගේ අදහස් මේ WhatsApp එකට දාන්න.'
+    ].join('\n');
+
+    // Direct WhatsApp Job Appointment Form Submission to 0743364160
+    document.getElementById('bookingForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('bkName').value.trim();
+      const phone = document.getElementById('bkPhone').value.trim();
+      const vehNo = document.getElementById('bkVehicleNo').value.trim().toUpperCase();
+      const model = document.getElementById('bkModel').value.trim();
+      const service = document.getElementById('bkService').value;
+      const date = document.getElementById('bkDate').value;
+      const time = document.getElementById('bkTime').value || '09:00';
+      const fault = document.getElementById('bkFault').value.trim() || 'Not specified';
+
+      const msg = [
+        '⚡ *S&S HYBRID CARE — JOB APPOINTMENT*',
+        '━━━━━━━━━━━━━━━━━━━━',
+        `👤 *Customer Name:* ${name}`,
+        `📞 *Customer Phone:* ${phone}`,
+        `🚘 *Vehicle No:* ${vehNo}`,
+        `🚗 *Brand & Model:* ${model}`,
+        `🛠️ *Service Required:* ${service}`,
+        `📅 *Preferred Date:* ${date}`,
+        `⏰ *Preferred Time:* ${time}`,
+        `⚠️ *Fault / Notes:* ${fault}`,
+        '',
+        SOCIAL_FOOTER_LINKS
+      ].join('\n');
+
+      const fbBox = document.getElementById('bookingFeedbackBox');
+      fbBox.classList.remove('hidden');
+      fbBox.innerHTML = `✅ <strong>${name}</strong>, ඔබගේ Job Appointment පණිවිඩය <strong>074 336 4160</strong> WhatsApp අංකයට යොමු වෙමින් පවතී!`;
+
+      const waUrl = `https://wa.me/${WORKSHOP_WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+      window.open(waUrl, '_blank');
+    });
+
+    // Direct WhatsApp Feedback Button to 0743364160
+    function sendDirectFeedbackWhatsApp() {
+      const msg = [
+        '⚡ *S&S HYBRID CARE — CUSTOMER FEEDBACK*',
+        '━━━━━━━━━━━━━━━━━━━━',
+        '💬 අප ආයතනය ගැන ඔබගේ අදහස් මේ WhatsApp එකට දාන්න:',
+        '',
+        '(ඔබගේ අදහස මෙතන සඳහන් කරන්න...)',
+        '',
+        '🔗 https://www.facebook.com/share/1A59myQxXt/?mibextid=wwXIfr',
+        '🔗 https://share.google/o5T8wUSiY1gwrd7Rn',
+        '🔗 https://www.tiktok.com/@sasanka.sandeepa0?_r=1&_t=ZS-9BwVbYyWCF0'
+      ].join('\n');
+      window.open(`https://wa.me/${WORKSHOP_WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+  </script>
+</body>
+</html>
