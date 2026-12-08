@@ -47,24 +47,6 @@
       border-color: rgba(16, 185, 129, 0.55);
       box-shadow: 0 12px 30px -10px rgba(16, 185, 129, 0.22);
     }
-
-    /* Left-Sliding Image Strip Animation */
-    @keyframes slideLeftInfinite {
-      0% {
-        transform: translateX(0%);
-      }
-      100% {
-        transform: translateX(-50%);
-      }
-    }
-    .slide-left-track {
-      display: flex;
-      width: max-content;
-      animation: slideLeftInfinite 28s linear infinite;
-    }
-    .slide-left-wrapper:hover .slide-left-track {
-      animation-play-state: paused;
-    }
   </style>
 </head>
 <body class="antialiased selection:bg-emerald-500 selection:text-slate-950 overflow-x-hidden">
@@ -75,32 +57,13 @@
       <div class="flex items-center justify-between h-16 sm:h-20">
         <!-- Brand Logo -->
         <a href="#home" class="flex items-center gap-3 group">
-          <div class="w-14 h-10 sm:w-16 sm:h-11 rounded-full overflow-hidden flex items-center justify-center bg-white shadow-lg shadow-emerald-500/20 border border-slate-300 shrink-0">
-            <svg viewBox="0 0 260 175" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="S&S Hybrid Care Emblem">
-              <ellipse cx="130" cy="87.5" rx="126" ry="83.5" fill="#9ca3af"/>
-              <ellipse cx="130" cy="87.5" rx="122" ry="79.5" fill="#15803d"/>
-              <ellipse cx="130" cy="87.5" rx="108" ry="66" fill="#ffffff"/>
-              <path d="M98,64 A34,34 0 0,1 162,64 L152,64 A24,24 0 0,0 108,64 Z" fill="#1e1b4b"/>
-              <g fill="#1e1b4b">
-                <rect x="126" y="24" width="8" height="8" rx="1"/>
-                <rect x="108" y="29" width="8" height="8" rx="1" transform="rotate(-25 112 33)"/>
-                <rect x="144" y="29" width="8" height="8" rx="1" transform="rotate(25 148 33)"/>
-                <rect x="94" y="42" width="8" height="8" rx="1" transform="rotate(-50 98 46)"/>
-                <rect x="158" y="42" width="8" height="8" rx="1" transform="rotate(50 162 46)"/>
-              </g>
-              <g transform="rotate(-42 130 56)">
-                <rect x="126" y="18" width="8" height="44" rx="3" fill="#dc2626"/>
-                <circle cx="130" cy="58" r="8" fill="#dc2626"/>
-                <circle cx="130" cy="58" r="3" fill="#ffffff"/>
-                <path d="M122,14 A9,9 0 1,0 138,14 L134,21 L126,21 Z" fill="#dc2626"/>
-              </g>
-              <text x="68" y="58" font-size="11" fill="#1e1b4b" text-anchor="middle">★ ★ ★</text>
-              <text x="192" y="58" font-size="11" fill="#1e1b4b" text-anchor="middle">★ ★ ★</text>
-              <text x="130" y="92" text-anchor="middle" font-family="Inter, sans-serif" font-weight="900" font-style="italic" font-size="25">
-                <tspan fill="#dc2626">S&amp;S </tspan><tspan fill="#1e1b4b">Hybrid Care</tspan>
-              </text>
-              <text x="130" y="116" text-anchor="middle" font-family="Inter, sans-serif" font-weight="900" font-style="italic" font-size="19" fill="#0f172a">077 170 41 60</text>
-            </svg>
+          <div class="w-16 h-11 sm:w-20 sm:h-12 rounded-xl overflow-hidden flex items-center justify-center bg-white shadow-lg shadow-emerald-500/20 border border-slate-300 shrink-0 px-1">
+            <img
+              id="navBrandLogo"
+              src="./logo.jpeg.jpeg"
+              alt="S&S Hybrid Care Logo"
+              class="w-full h-full object-contain"
+            />
           </div>
           <div>
             <span class="block text-base sm:text-xl font-extrabold tracking-tight text-white group-hover:text-emerald-400 transition">
@@ -150,7 +113,7 @@
           📞 077 170 4160
         </a>
         <a href="tel:+94743364160" class="text-center py-2.5 rounded-xl border border-emerald-500/40 text-emerald-400 font-bold text-xs">
-          📞 074 336 4160
+          📞 077 170 4160
         </a>
       </div>
       <a href="#booking" class="block text-center py-3 rounded-xl bg-emerald-500 text-slate-950 font-bold text-sm mt-2">
@@ -159,126 +122,45 @@
     </div>
   </header>
 
-  <!-- Top Left-Sliding Promo Images Strip -->
-  <section aria-label="S&S Hybrid Care Promotions Slider" class="pt-4 sm:pt-6 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="rounded-2xl bg-slate-900/90 border border-slate-800/90 p-3 sm:p-4 shadow-xl overflow-hidden">
-      <div class="flex items-center justify-between px-1 pb-2.5">
-        <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-emerald-400">
-          ⚡ Latest Offers &amp; Updates • Hover to Pause
-        </span>
-        <span class="text-[11px] text-slate-400 font-medium">← Sliding Left</span>
-      </div>
   <!-- Top Official S&S Hybrid Care Profile Cover Banner -->
-  <section aria-label="S&S Hybrid Care Official Cover" class="relative pt-5 sm:pt-7 pb-2 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/60 border border-emerald-500/35 p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+  <section aria-label="S&S Hybrid Care Official Cover" class="relative pt-6 sm:pt-8 pb-2 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/60 border border-emerald-500/35 p-6 sm:p-8 shadow-2xl relative overflow-hidden space-y-6">
       <div class="absolute -right-12 -top-12 w-56 h-56 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none"></div>
       <div class="absolute -left-12 -bottom-12 w-48 h-48 bg-teal-500/10 rounded-full blur-2xl pointer-events-none"></div>
 
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 relative">
-        <!-- Left: Official Oval Emblem + Page Identity -->
-        <div class="flex flex-col sm:flex-row items-center gap-6">
-          <div class="w-56 sm:w-64 shrink-0 drop-shadow-[0_10px_25px_rgba(16,185,129,0.22)]">
-            <svg viewBox="0 0 360 245" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="S&S Hybrid Care Official Logo">
-              <defs>
-                <path id="topArcPath" d="M 62,102 A 118,74 0 0,1 298,102" />
-                <path id="bottomArcPath" d="M 55,148 A 128,82 0 0,0 305,148" />
-              </defs>
-              <ellipse cx="180" cy="122.5" rx="175" ry="117" fill="#9ca3af" />
-              <ellipse cx="180" cy="122.5" rx="170" ry="112" fill="#15803d" />
-              <ellipse cx="180" cy="122.5" rx="151" ry="93" fill="#ffffff" />
-              <text font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700" font-style="italic" fill="#111827" letter-spacing="0.4">
-                <textPath href="#topArcPath" startOffset="50%" text-anchor="middle">Vehicle Maintained By</textPath>
-              </text>
-              <g fill="#1e1b4b">
-                <path d="M 136,92 A 44,44 0 0,1 224,92 L 210,92 A 30,30 0 0,0 150,92 Z" />
-                <rect x="175" y="38" width="10" height="11" rx="1.5" />
-                <rect x="152" y="44" width="10" height="11" rx="1.5" transform="rotate(-25 157 49.5)" />
-                <rect x="198" y="44" width="10" height="11" rx="1.5" transform="rotate(25 203 49.5)" />
-                <rect x="134" y="60" width="10" height="11" rx="1.5" transform="rotate(-52 139 65.5)" />
-                <rect x="216" y="60" width="10" height="11" rx="1.5" transform="rotate(52 221 65.5)" />
-              </g>
-              <g transform="rotate(-44 180 82)">
-                <rect x="174.5" y="32" width="11" height="58" rx="4" fill="#dc2626" />
-                <circle cx="180" cy="86" r="11" fill="#dc2626" />
-                <circle cx="180" cy="86" r="4.2" fill="#ffffff" />
-                <path d="M 169,25 A 13,13 0 1,0 191,25 L 185.5,35 L 174.5,35 Z" fill="#dc2626" />
-              </g>
-              <text x="96" y="84" font-size="14" fill="#1e1b4b" text-anchor="middle" letter-spacing="3">★★★</text>
-              <text x="264" y="84" font-size="14" fill="#1e1b4b" text-anchor="middle" letter-spacing="3">★★★</text>
-              <text x="180" y="128" text-anchor="middle" font-family="Inter, Georgia, serif" font-weight="900" font-style="italic" font-size="33" letter-spacing="-0.5">
-                <tspan fill="#dc2626">S&amp;S </tspan><tspan fill="#1e1b4b">Hybrid Care</tspan>
-              </text>
-              <text x="180" y="161" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="900" font-style="italic" font-size="26" fill="#0f172a" letter-spacing="0.5">
-                077 170 41 60
-              </text>
-              <text font-family="Inter, Arial, sans-serif" font-size="14.5" font-weight="700" font-style="italic" fill="#111827" letter-spacing="0.3">
-                <textPath href="#bottomArcPath" startOffset="50%" text-anchor="middle">Horana Rd, Eluwila, Panadura.</textPath>
-              </text>
-            </svg>
-          </div>
-
-      <div class="slide-left-wrapper overflow-hidden">
-        <div class="slide-left-track gap-4">
-          <!-- Set 1 -->
-          <div class="flex gap-4 shrink-0">
-            <a href="https://web.facebook.com/photo/?fbid=1370114728632009&set=pb.100069004833311.-2207520000" target="_blank" rel="noopener noreferrer" class="w-48 sm:w-60 h-64 sm:h-72 rounded-xl overflow-hidden border border-slate-700/80 hover:border-emerald-500/60 bg-slate-950 shrink-0 transition">
-              <img src="./780981546_1370114731965342_1680653018041877988_n.jpg" alt="Senior Technician Hiring Panadura Branch" class="w-full h-full object-cover" />
-            </a>
-            <a href="https://web.facebook.com/photo/?fbid=1342673981376084&set=pb.100069004833311.-2207520000" target="_blank" rel="noopener noreferrer" class="w-48 sm:w-60 h-64 sm:h-72 rounded-xl overflow-hidden border border-slate-700/80 hover:border-emerald-500/60 bg-slate-950 shrink-0 transition">
-              <img src="./752150893_1342673984709417_7111936028045251664_n.jpg" alt="Engine Oil Service Special Offer" class="w-full h-full object-cover" />
-            </a>
-            <a href="https://web.facebook.com/photo/?fbid=1337061248604024&set=pb.100069004833311.-2207520000" target="_blank" rel="noopener noreferrer" class="w-48 sm:w-60 h-64 sm:h-72 rounded-xl overflow-hidden border border-slate-700/80 hover:border-emerald-500/60 bg-slate-950 shrink-0 transition">
-              <img src="./744184672_1337061255270690_7165386223332557115_n.jpg" alt="Tune Up Offer 7500" class="w-full h-full object-cover" />
-            </a>
-            <a href="https://web.facebook.com/photo/?fbid=1335645442078938&set=pb.100069004833311.-2207520000" target="_blank" rel="noopener noreferrer" class="w-48 sm:w-60 h-64 sm:h-72 rounded-xl overflow-hidden border border-slate-700/80 hover:border-emerald-500/60 bg-slate-950 shrink-0 transition">
-              <img src="./745084784_1335645448745604_3305980363889303021_n.jpg" alt="Outlander Hybrid Battery Brand New" class="w-full h-full object-cover" />
-            </a>
-          </div>
-
-          <!-- Set 2 (Duplicate for Seamless Infinite Left Slide) -->
-          <div class="flex gap-4 shrink-0" aria-hidden="true">
-            <a href="https://web.facebook.com/photo/?fbid=1370114728632009&set=pb.100069004833311.-2207520000" target="_blank" rel="noopener noreferrer" tabindex="-1" class="w-48 sm:w-60 h-64 sm:h-72 rounded-xl overflow-hidden border border-slate-700/80 hover:border-emerald-500/60 bg-slate-950 shrink-0 transition">
-              <img src="./780981546_1370114731965342_1680653018041877988_n.jpg" alt="" class="w-full h-full object-cover" />
-            </a>
-            <a href="https://web.facebook.com/photo/?fbid=1342673981376084&set=pb.100069004833311.-2207520000" target="_blank" rel="noopener noreferrer" tabindex="-1" class="w-48 sm:w-60 h-64 sm:h-72 rounded-xl overflow-hidden border border-slate-700/80 hover:border-emerald-500/60 bg-slate-950 shrink-0 transition">
-              <img src="./752150893_1342673984709417_7111936028045251664_n.jpg" alt="" class="w-full h-full object-cover" />
-            </a>
-            <a href="https://web.facebook.com/photo/?fbid=1337061248604024&set=pb.100069004833311.-2207520000" target="_blank" rel="noopener noreferrer" tabindex="-1" class="w-48 sm:w-60 h-64 sm:h-72 rounded-xl overflow-hidden border border-slate-700/80 hover:border-emerald-500/60 bg-slate-950 shrink-0 transition">
-              <img src="./744184672_1337061255270690_7165386223332557115_n.jpg" alt="" class="w-full h-full object-cover" />
-            </a>
-            <a href="https://web.facebook.com/photo/?fbid=1335645442078938&set=pb.100069004833311.-2207520000" target="_blank" rel="noopener noreferrer" tabindex="-1" class="w-48 sm:w-60 h-64 sm:h-72 rounded-xl overflow-hidden border border-slate-700/80 hover:border-emerald-500/60 bg-slate-950 shrink-0 transition">
-              <img src="./745084784_1335645448745604_3305980363889303021_n.jpg" alt="" class="w-full h-full object-cover" />
-            </a>
-          </div>
-        </div>
+      <!-- Top Wide EV Fast Charger Banner (Moved to Top, Old Small Logo Box Removed) -->
+      <div class="relative rounded-2xl overflow-hidden border border-emerald-500/40 bg-slate-950 shadow-[0_10px_25px_rgba(16,185,129,0.2)]">
+        <img
+          id="coverBannerImg"
+          src="./evbanner.jpeg_2.jpeg"
+          alt="S&S Hybrid Care 40kW EV Fast Charger Banner"
+          class="w-full h-24 sm:h-32 md:h-40 object-cover"
+        />
       </div>
-    </div>
-  </section>
 
-
-          <div class="text-center sm:text-left space-y-2.5">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-500/15 border border-blue-400/30 text-blue-300 text-xs font-semibold">
-              <span>📘 Official Page</span>
-              <span>•</span>
-              <span>Product / Service</span>
-            </div>
-
-            <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-              S&amp;S hybrid care
-            </h2>
-
-            <p class="text-sm sm:text-base font-bold text-emerald-400">
-              2.4K followers <span class="text-slate-500 mx-1.5">•</span> 210 following
-            </p>
-
-            <p class="text-xs sm:text-sm text-slate-300 flex items-start justify-center sm:justify-start gap-1.5 leading-snug">
-              <span class="text-emerald-400 shrink-0">📍</span>
-              <span>12/B/2, Horana Road, Alubomulla, Eluwila, Panadura.</span>
-            </p>
+      <!-- Page Identity + Direct Contact & Appointment Action Cards -->
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 relative">
+        <div class="text-center sm:text-left space-y-2.5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-500/15 border border-blue-400/30 text-blue-300 text-xs font-semibold">
+            <span>📘 Official Page</span>
+            <span>•</span>
+            <span>Product / Service</span>
           </div>
+
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+            S&amp;S hybrid care
+          </h2>
+
+          <p class="text-sm sm:text-base font-bold text-emerald-400">
+            2.4K followers <span class="text-slate-500 mx-1.5">•</span> 210 following
+          </p>
+
+          <p class="text-xs sm:text-sm text-slate-300 flex items-start justify-center sm:justify-start gap-1.5 leading-snug">
+            <span class="text-emerald-400 shrink-0">📍</span>
+            <span>12/B/2, Horana Road, Alubomulla, Eluwila, Panadura.</span>
+          </p>
         </div>
 
-        <!-- Right: Direct Contact & Appointment Action Cards -->
         <div class="grid sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-3.5 lg:min-w-[320px] xl:min-w-[440px]">
           <a href="tel:+94771704160" class="flex items-center justify-between gap-4 p-4 rounded-2xl bg-slate-950/90 border border-slate-800 hover:border-emerald-500/60 transition">
             <div>
@@ -291,7 +173,7 @@
           <a href="#booking" class="flex items-center justify-between gap-4 p-4 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 hover:bg-emerald-500/25 transition">
             <div>
               <span class="block text-[11px] uppercase tracking-wider text-emerald-300 font-semibold">WhatsApp Appointment</span>
-              <span class="text-base sm:text-lg font-extrabold text-emerald-400 mt-0.5 block">074 336 4160</span>
+              <span class="text-base sm:text-lg font-extrabold text-emerald-400 mt-0.5 block">077 170 4160</span>
             </div>
             <span class="px-3 py-1.5 rounded-xl bg-emerald-500 text-slate-950 text-xs font-bold shrink-0">Book →</span>
           </a>
@@ -348,9 +230,9 @@
           </div>
         </div>
 
-        <!-- Right AutoPulse Live Telemetry Card -->
+        <!-- Right AutoPulse Live Telemetry Card (Auto-Sliding Showcase) -->
         <div class="lg:col-span-6">
-          <div class="rounded-3xl bg-slate-900/95 border border-slate-800 p-6 sm:p-7 shadow-2xl space-y-5">
+          <div id="telemetryCard" class="rounded-3xl bg-slate-900/95 border border-slate-800 p-6 sm:p-7 shadow-2xl space-y-5">
             <!-- Telemetry Header -->
             <div class="flex items-center justify-between gap-3 pb-4 border-b border-slate-800">
               <div class="flex items-center gap-2.5">
@@ -364,14 +246,36 @@
               </span>
             </div>
 
-            <!-- Mechanic Engine Bay Image -->
-            <div class="rounded-2xl overflow-hidden border border-slate-800 bg-slate-950 aspect-[16/10]">
-              <img
-                src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1000&q=80"
-                onerror="this.onerror=null;this.src='https://placehold.co/900x540/0f172a/10b981?text=S%26S+Hybrid+Care+Diagnostics';"
-                alt="Hybrid Vehicle Engine & HV Diagnostics"
-                class="w-full h-full object-cover"
-              />
+            <!-- Auto-Sliding Image Box -->
+            <div class="space-y-2.5">
+              <div class="relative rounded-2xl overflow-hidden border border-slate-800 bg-slate-950 aspect-[16/10]">
+                <img
+                  id="telemetrySlideImg"
+                  src="./battery.jpg_2.jpeg"
+                  alt="Hybrid Battery Specialist"
+                  class="w-full h-full object-cover transition-opacity duration-300"
+                />
+
+                <button
+                  type="button"
+                  onclick="prevTelemetrySlide()"
+                  aria-label="Previous Slide"
+                  class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-950/75 hover:bg-emerald-500 text-white hover:text-slate-950 border border-slate-700 flex items-center justify-center text-sm font-bold transition"
+                >
+                  ‹
+                </button>
+                <button
+                  type="button"
+                  onclick="nextTelemetrySlide()"
+                  aria-label="Next Slide"
+                  class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-950/75 hover:bg-emerald-500 text-white hover:text-slate-950 border border-slate-700 flex items-center justify-center text-sm font-bold transition"
+                >
+                  ›
+                </button>
+              </div>
+
+              <!-- Dots -->
+              <div id="telemetryDots" class="flex items-center justify-center gap-2 pt-0.5"></div>
             </div>
 
             <!-- Live Diagnostic Rows -->
@@ -671,7 +575,7 @@
           <div id="bookingFeedbackBox" class="hidden rounded-xl p-4 bg-emerald-500/10 border border-emerald-500/30 text-sm text-emerald-300"></div>
 
           <button type="submit" class="w-full py-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-base shadow-xl shadow-emerald-500/20 transition flex items-center justify-center gap-2">
-            <span>📲 Send Appointment to WhatsApp (074 336 4160)</span>
+            <span>📲 Send Appointment to WhatsApp (077 170 4160)</span>
           </button>
         </form>
       </div>
@@ -714,23 +618,13 @@
       <div class="grid md:grid-cols-3 gap-8 pb-10 border-b border-slate-800/80">
         <div>
           <div class="flex items-center gap-3">
-            <div class="w-14 h-10 rounded-full overflow-hidden bg-white border border-slate-300 shrink-0">
-              <svg viewBox="0 0 260 175" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <ellipse cx="130" cy="87.5" rx="126" ry="83.5" fill="#9ca3af"/>
-                <ellipse cx="130" cy="87.5" rx="122" ry="79.5" fill="#15803d"/>
-                <ellipse cx="130" cy="87.5" rx="108" ry="66" fill="#ffffff"/>
-                <path d="M98,64 A34,34 0 0,1 162,64 L152,64 A24,24 0 0,0 108,64 Z" fill="#1e1b4b"/>
-                <g transform="rotate(-42 130 56)">
-                  <rect x="126" y="18" width="8" height="44" rx="3" fill="#dc2626"/>
-                  <circle cx="130" cy="58" r="8" fill="#dc2626"/>
-                  <circle cx="130" cy="58" r="3" fill="#ffffff"/>
-                  <path d="M122,14 A9,9 0 1,0 138,14 L134,21 L126,21 Z" fill="#dc2626"/>
-                </g>
-                <text x="130" y="92" text-anchor="middle" font-family="Inter, sans-serif" font-weight="900" font-style="italic" font-size="25">
-                  <tspan fill="#dc2626">S&amp;S </tspan><tspan fill="#1e1b4b">Hybrid Care</tspan>
-                </text>
-                <text x="130" y="116" text-anchor="middle" font-family="Inter, sans-serif" font-weight="900" font-style="italic" font-size="19" fill="#0f172a">077 170 41 60</text>
-              </svg>
+            <div class="w-16 h-11 rounded-xl overflow-hidden bg-white border border-slate-300 shrink-0 px-1 flex items-center justify-center">
+              <img
+                id="footerLogoImg"
+                src="./logo.jpeg.jpeg"
+                alt="S&S Hybrid Care Logo"
+                class="w-full h-full object-contain"
+              />
             </div>
             <div>
               <span class="block text-lg font-extrabold text-white">S&amp;S HYBRID CARE</span>
@@ -786,7 +680,7 @@
   </footer>
 
   <script>
-    // Fixed Workshop WhatsApp Number (0743364160 -> 94743364160)
+    // Fixed Workshop WhatsApp Number (0771704160 -> 94743364160)
     const WORKSHOP_WA_NUMBER = '94743364160';
 
     // Set current year & default booking date
@@ -807,6 +701,161 @@
         link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
       });
     }
+
+    // Smart loader: tries every possible file name in folder, never shows broken icon
+    function loadImageWithCandidates(imgEl, candidates, fallbackLabel) {
+      if (!imgEl) return;
+      const list = Array.isArray(candidates) ? candidates : [candidates];
+      let attempt = 0;
+
+      imgEl.style.opacity = '0.35';
+
+      function tryNext() {
+        if (attempt >= list.length) {
+          const label = encodeURIComponent(fallbackLabel || imgEl.alt || 'S&S Hybrid Care');
+          imgEl.onerror = null;
+          imgEl.src = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500"><rect width="800" height="500" fill="%230f172a"/><text x="400" y="240" fill="%2310b981" font-family="Arial,sans-serif" font-size="26" font-weight="bold" text-anchor="middle">S%26S HYBRID CARE</text><text x="400" y="280" fill="%2394a3b8" font-family="Arial,sans-serif" font-size="16" text-anchor="middle">${label}</text></svg>`;
+          imgEl.style.opacity = '1';
+          return;
+        }
+        const candidateSrc = list[attempt++];
+        imgEl.onerror = tryNext;
+        imgEl.onload = () => {
+          imgEl.style.opacity = '1';
+        };
+        imgEl.src = candidateSrc;
+      }
+
+      tryNext();
+    }
+
+    // Load Logo & Top Banner with filename variants
+    const LOGO_CANDIDATES = [
+      './logo.jpeg.jpeg',
+      './logo.jpeg',
+      './logo.jpg',
+      './logo.jpg.jpeg',
+      './WhatsApp Image 2026-12-07 at 05.46.02.jpeg',
+      './WhatsApp Image 2026-12-07 at 05.46.02.jpg'
+    ];
+    loadImageWithCandidates(document.getElementById('navBrandLogo'), LOGO_CANDIDATES, 'S&S Hybrid Care Logo');
+    loadImageWithCandidates(document.getElementById('footerLogoImg'), LOGO_CANDIDATES, 'S&S Hybrid Care Logo');
+
+    loadImageWithCandidates(
+      document.getElementById('coverBannerImg'),
+      [
+        './evbanner.jpeg_2.jpeg',
+        './evbanner.jpeg',
+        './evbanner.jpg',
+        './evbanner.jpeg.jpeg',
+        './evbanner.jpg.jpeg'
+      ],
+      'S&S Hybrid Care 40kW EV Fast Charger'
+    );
+
+    // Auto-Sliding Slideshow Images in Telemetry Box
+    const TELEMETRY_SLIDES = [
+      {
+        alt: 'Hybrid Battery Specialist - Repair, Convert, Upgrade',
+        candidates: [
+          './battery.jpg_2.jpeg',
+          './battery.jpg',
+          './battery.jpg.jpeg',
+          './battery.jpeg'
+        ]
+      },
+      {
+        alt: '40kW DC Fast Charging Station',
+        candidates: [
+          './evcharger.jpg.jpg',
+          './evcharger.jpg',
+          './evcharger.jpeg',
+          './evcharger.jpg.jpeg'
+        ]
+      },
+      {
+        alt: 'S&S Hybrid Care Auto Repair & Hybrid Specialist',
+        candidates: [
+          './sinhalaad.jpg_2.JPG',
+          './sinhalaad.jpg',
+          './sinhalaad.jpg.JPG',
+          './sinhalaad.jpeg'
+        ]
+      },
+      {
+        alt: 'S&S Hybrid Care 40kW EV Fast Charger Banner',
+        candidates: [
+          './evbanner.jpeg_2.jpeg',
+          './evbanner.jpeg',
+          './evbanner.jpg',
+          './evbanner.jpeg.jpeg'
+        ]
+      }
+    ];
+
+    let currentTelemetrySlide = 0;
+    let telemetryTimer = null;
+    const telemetryImgEl = document.getElementById('telemetrySlideImg');
+    const telemetryDotsEl = document.getElementById('telemetryDots');
+    const telemetryCardEl = document.getElementById('telemetryCard');
+
+    function renderTelemetryDots() {
+      if (!telemetryDotsEl) return;
+      telemetryDotsEl.innerHTML = TELEMETRY_SLIDES.map((_, idx) => {
+        const active = idx === currentTelemetrySlide;
+        return `<button type="button" onclick="goToTelemetrySlide(${idx})" aria-label="Slide ${idx + 1}" class="h-2 rounded-full transition-all ${active ? 'w-6 bg-emerald-400' : 'w-2 bg-slate-600 hover:bg-slate-400'}"></button>`;
+      }).join('');
+    }
+
+    function showTelemetrySlide(index) {
+      if (!telemetryImgEl || !TELEMETRY_SLIDES.length) return;
+      currentTelemetrySlide = (index + TELEMETRY_SLIDES.length) % TELEMETRY_SLIDES.length;
+      const slide = TELEMETRY_SLIDES[currentTelemetrySlide];
+      telemetryImgEl.alt = slide.alt;
+      loadImageWithCandidates(telemetryImgEl, slide.candidates, slide.alt);
+      renderTelemetryDots();
+    }
+
+    function nextTelemetrySlide() {
+      showTelemetrySlide(currentTelemetrySlide + 1);
+      restartTelemetryTimer();
+    }
+
+    function prevTelemetrySlide() {
+      showTelemetrySlide(currentTelemetrySlide - 1);
+      restartTelemetryTimer();
+    }
+
+    function goToTelemetrySlide(idx) {
+      showTelemetrySlide(idx);
+      restartTelemetryTimer();
+    }
+
+    function startTelemetryTimer() {
+      stopTelemetryTimer();
+      telemetryTimer = setInterval(() => {
+        showTelemetrySlide(currentTelemetrySlide + 1);
+      }, 3500);
+    }
+
+    function stopTelemetryTimer() {
+      if (telemetryTimer) {
+        clearInterval(telemetryTimer);
+        telemetryTimer = null;
+      }
+    }
+
+    function restartTelemetryTimer() {
+      startTelemetryTimer();
+    }
+
+    if (telemetryCardEl) {
+      telemetryCardEl.addEventListener('mouseenter', stopTelemetryTimer);
+      telemetryCardEl.addEventListener('mouseleave', startTelemetryTimer);
+    }
+
+    showTelemetrySlide(0);
+    startTelemetryTimer();
 
     // Quick-Book Helper from Service Cards
     function quickBookService(serviceName) {
@@ -829,7 +878,7 @@
       '💬 අප ආයතනය ගැන ඔබගේ අදහස් මේ WhatsApp එකට දාන්න.'
     ].join('\n');
 
-    // Direct WhatsApp Job Appointment Form Submission to 0743364160
+    // Direct WhatsApp Job Appointment Form Submission to 0771704160
     document.getElementById('bookingForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const name = document.getElementById('bkName').value.trim();
@@ -864,7 +913,7 @@
       window.open(waUrl, '_blank');
     });
 
-    // Direct WhatsApp Feedback Button to 0743364160
+    // Direct WhatsApp Feedback Button to 0771704160
     function sendDirectFeedbackWhatsApp() {
       const msg = [
         '⚡ *S&S HYBRID CARE — CUSTOMER FEEDBACK*',
