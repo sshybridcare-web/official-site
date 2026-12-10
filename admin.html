@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S & S Hybrid Care - Admin Panel</title>
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: #0f172a; color: #f8fafc; min-height: 100vh; }
+
+    /* Login Screen */
+    #loginSection {
+      display: flex; justify-content: center; align-items: center; height: 100vh; padding: 20px;
+    }
+    .login-box {
+      background: #1e293b; padding: 35px; border-radius: 12px; width: 100%; max-width: 380px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5); border: 1px solid #334155; text-align: center;
+    }
+    .login-box h2 { color: #38bdf8; margin-bottom: 8px; }
+    .login-box p { color: #94a3b8; font-size: 14px; margin-bottom: 25px; }
+    .input-group { margin-bottom: 15px; text-align: left; }
+    .input-group label { display: block; font-size: 13px; color: #cbd5e1; margin-bottom: 5px; }
+    .input-group input {
+      width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #475569;
+      background: #0f172a; color: #fff; font-size: 15px; outline: none;
+    }
+    .input-group input:focus { border-color: #38bdf8; }
+    .btn-login {
+      width: 100%; padding: 12px; background: #0284c7; color: #fff; border: none;
+      border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px;
+    }
+    .btn-login:hover { background: #0369a1; }
+    #errorMsg { color: #f87171; font-size: 13px; margin-top: 12px; display: none; }
+
+    /* Dashboard */
+    #dashboardSection { display: none; padding: 20px; max-width: 1200px; margin: 0 auto; }
+    .header {
+      display: flex; justify-content: space-between; align-items: center; background: #1e293b;
+      padding: 15px 25px; border-radius: 12px; margin-bottom: 20px; border: 1px solid #334155;
+    }
+    .header h1 { font-size: 20px; color: #38bdf8; }
+    .btn-logout {
+      background: #ef4444; color: white; border: none; padding: 8px 16px;
+      border-radius: 6px; cursor: pointer; font-weight: bold;
+    }
+
+    /* Stats Cards */
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px; margin-bottom: 25px;
+    }
+    .card {
+      background: #1e293b; padding: 20px; border-radius: 12px; border: 1px solid #334155;
+    }
+    .card h3 { font-size: 14px; color: #94a3b8; margin-bottom: 8px; }
+    .card .num { font-size: 32px; font-weight: bold; color: #38bdf8; }
+    .card.green .num { color: #4ade80; }
+    .card.amber .num { color: #fbbf24; }
+
+    /* Tabs */
+    .tabs { display: flex; gap: 10px; margin-bottom: 15px; }
+    .tab-btn {
+      padding: 10px 20px; background: #1e293b; color: #cbd5e1; border: 1px solid #334155;
+      border-radius: 8px; cursor: pointer; font-weight: bold;
+    }
+    .tab-btn.active { background: #0284c7; color: #fff; border-color: #0284c7; }
+
+    /* Tables */
+    .table-container {
+      background: #1e293b; border-radius: 12px; padding: 15px; border: 1px solid #334155;
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: 12px 15px; border-bottom: 1px solid #334155; font-size: 14px; }
+    th { color: #94a3b8; background: #0f172a; }
+    .badge {
+      padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: bold;
+    }
+    .badge-pending { background: #78350f; color: #fde68a; }
+    .badge-done { background: #14532d; color: #bbf7d0; }
+    .btn-sm {
+      padding: 5px 10px; border: none; border-radius: 5px; cursor: pointer; font-size: 12px; margin-right: 5px;
+    }
+    .btn-done { background: #22c55e; color: #fff; }
+    .btn-del { background: #ef4444; color: #fff; }
+  </style>
+</head>
+<body oncontextmenu="return false;">
+
+  <!-- LOGIN SECTION -->
+  <div id="loginSection">
+    <div class="login-box">
+      <h2>S & S Hybrid Care</h2>
+      <p>Admin Control Panel</p>
+      <div class="input-group">
+        <label>Username</label>
+        <input type="text" id="username" placeholder="Enter username">
+      </div>
+      <div class="input-group">
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Enter password">
+      </div>
+      <button class="btn-login" onclick="checkLogin()">Login</button>
+      <div id="errorMsg">Invalid Username or Password!</div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD SECTION -->
+  <div id="dashboardSection">
+    <div class="header">
+      <h1>S & S Hybrid Care - Web Admin</h1>
+      <button class="btn-logout" onclick="logout()">Logout</button>
+    </div>
+
+    <div class="stats-grid">
+      <div class="card">
+        <h3>Total Website Visitors</h3>
+        <div class="num" id="totalVisitors">0</div>
+      </div>
+      <div class="card green">
+        <h3>Today's Visitors</h3>
+        <div class="num" id="todayVisitors">0</div>
+      </div>
+      <div class="card amber">
+        <h3>Total Job Appointments</h3>
+        <div class="num" id="totalAppointments">0</div>
+      </div>
+      <div class="card">
+        <h3>Pending Appointments</h3>
+        <div class="num" id="pendingAppointments">0</div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('appointments', this)">Job Appointments</button>
+      <button class="tab-btn" onclick="switchTab('visitors', this)">Visitor Logs</button>
+    </div>
+
+    <!-- APPOINTMENTS TABLE -->
+    <div id="appointmentsTab" class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Date & Time</th>
+            <th>Customer Name</th>
+            <th>Phone</th>
+            <th>Vehicle</th>
+            <th>Service / Issue</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="appointmentsBody">
+          <tr><td colspan="7" style="text-align:center;">Loading appointments...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- VISITORS TABLE -->
+    <div id="visitorsTab" class="table-container" style="display:none;">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Device Type</th>
+            <th>OS / Platform</th>
+            <th>Visited Page</th>
+          </tr>
+        </thead>
+        <tbody id="visitorsBody">
+          <tr><td colspan="5" style="text-align:center;">Loading visitor logs...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    // Security: Disable DevTools shortcuts
+    document.onkeydown = function(e) {
+      if (e.keyCode == 123 || (e.ctrlKey && e.shiftKey && (e.keyCode == 73 || e.keyCode == 74)) || (e.ctrlKey && e.keyCode == 85)) {
+        return false;
+      }
+    };
+
+    // Firebase Config (ඔයාගේ Firebase Config එක මෙතනටත් දාන්න)
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      databaseURL: "https://YOUR_PROJECT-default-rtdb.firebaseio.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    if (!firebase.apps.length) {
+      firebase.initializeApp(firebaseConfig);
+    }
+    const db = firebase.database();
+
+    // Authentication Credentials
+    const ADMIN_USER = "anurask";
+    const ADMIN_PASS = "Sinhara@5287.";
+
+    function checkLogin() {
+      const u = document.getElementById('username').value.trim();
+      const p = document.getElementById('password').value.trim();
+
+      if (u === ADMIN_USER && p === ADMIN_PASS) {
+        sessionStorage.setItem('ss_admin_auth', 'true');
+        showDashboard();
+      } else {
+        document.getElementById('errorMsg').style.display = 'block';
+      }
+    }
+
+    // Enter key support for login
+    document.getElementById('password').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') checkLogin();
+    });
+
+    function logout() {
+      sessionStorage.removeItem('ss_admin_auth');
+      location.reload();
+    }
+
+    function showDashboard() {
+      document.getElementById('loginSection').style.display = 'none';
+      document.getElementById('dashboardSection').style.display = 'block';
+      loadData();
+    }
+
+    if (sessionStorage.getItem('ss_admin_auth') === 'true') {
+      showDashboard();
+    }
+
+    function switchTab(tabName, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('appointmentsTab').style.display = tabName === 'appointments' ? 'block' : 'none';
+      document.getElementById('visitorsTab').style.display = tabName === 'visitors' ? 'block' : 'none';
+    }
+
+    function loadData() {
+      const todayStr = new Date().toLocaleDateString('en-CA');
+
+      // Load Visitors
+      db.ref('website_visitors').on('value', (snapshot) => {
+        const data = snapshot.val();
+        const tbody = document.getElementById('visitorsBody');
+        tbody.innerHTML = '';
+        let total = 0;
+        let todayCount = 0;
+
+        if (data) {
+          const keys = Object.keys(data).reverse();
+          total = keys.length;
+          keys.forEach(key => {
+            const v = data[key];
+            if (v.date === todayStr) todayCount++;
+            tbody.innerHTML += `
+              <tr>
+                <td>${v.date || '-'}</td>
+                <td>${v.time || '-'}</td>
+                <td>${v.device || '-'}</td>
+                <td>${v.platform || '-'}</td>
+                <td>${v.page || '/'}</td>
+              </tr>
+            `;
+          });
+        } else {
+          tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">No visitors recorded yet.</td></tr>';
+        }
+        document.getElementById('totalVisitors').innerText = total;
+        document.getElementById('todayVisitors').innerText = todayCount;
+      });
+
+      // Load Appointments
+      db.ref('website_appointments').on('value', (snapshot) => {
+        const data = snapshot.val();
+        const tbody = document.getElementById('appointmentsBody');
+        tbody.innerHTML = '';
+        let totalApp = 0;
+        let pendingApp = 0;
+
+        if (data) {
+          const keys = Object.keys(data).reverse();
+          totalApp = keys.length;
+          keys.forEach(key => {
+            const a = data[key];
+            if (a.status !== 'Completed') pendingApp++;
+            const badgeClass = a.status === 'Completed' ? 'badge-done' : 'badge-pending';
+            tbody.innerHTML += `
+              <tr>
+                <td>${a.date || '-'}<br><small style="color:#94a3b8">${a.createdAt || ''}</small></td>
+                <td><strong>${a.name || '-'}</strong></td>
+                <td><a href="tel:${a.phone}" style="color:#38bdf8;text-decoration:none;">${a.phone || '-'}</a></td>
+                <td>${a.vehicle || '-'}</td>
+                <td>${a.service || '-'}</td>
+                <td><span class="badge ${badgeClass}">${a.status || 'Pending'}</span></td>
+                <td>
+                  ${a.status !== 'Completed' ? `<button class="btn-sm btn-done" onclick="markDone('${key}')">Done</button>` : ''}
+                  <button class="btn-sm btn-del" onclick="deleteApp('${key}')">Delete</button>
+                </td>
+              </tr>
+            `;
+          });
+        } else {
+          tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;">No appointments found.</td></tr>';
+        }
+        document.getElementById('totalAppointments').innerText = totalApp;
+        document.getElementById('pendingAppointments').innerText = pendingApp;
+      });
+    }
+
+    function markDone(key) {
+      db.ref('website_appointments/' + key).update({ status: 'Completed' });
+    }
+
+    function deleteApp(key) {
+      if (confirm("මෙම Appointment එක මකා දැමීමට අවශ්‍යද?")) {
+        db.ref('website_appointments/' + key).remove();
+      }
+    }
+  </script>
+</body>
+</html>
