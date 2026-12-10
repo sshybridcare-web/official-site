@@ -37,7 +37,10 @@
       },
     };
   </script>
+  
   <style>
+
+    
     body {
       background-color: #090d16;
       color: #f1f5f9;
@@ -942,5 +945,61 @@
       window.open(`https://wa.me/${WORKSHOP_WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
     }
   </script>
+
+  <!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+
+<script>
+  // ඔයාගේ Firebase Config එක මෙතනට දාන්න
+  const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_PROJECT.firebaseapp.com",
+    databaseURL: "https://YOUR_PROJECT-default-rtdb.firebaseio.com",
+    projectId: "YOUR_PROJECT_ID",
+    storageBucket: "YOUR_PROJECT.appspot.com",
+    messagingSenderId: "YOUR_SENDER_ID",
+    appId: "YOUR_APP_ID"
+  };
+
+  if (!firebase.apps.length) {
+    firebase.initializeApp(firebaseConfig);
+  }
+  const db = firebase.database();
+
+  // Visitor Log එක Record කිරීම
+  function logVisitor() {
+    // එකම session එකේ නැවත නැවත count වීම වැළැක්වීමට
+    if (!sessionStorage.getItem('ss_visited')) {
+      const deviceType = /Mobi|Android/i.test(navigator.userAgent) ? "Mobile" : "Desktop/PC";
+      const visitorData = {
+        date: new Date().toLocaleDateString('en-CA'),
+        time: new Date().toLocaleTimeString(),
+        device: deviceType,
+        platform: navigator.platform || "Unknown",
+        page: window.location.pathname
+      };
+      db.ref('website_visitors').push(visitorData);
+      sessionStorage.setItem('ss_visited', 'true');
+    }
+  }
+  window.addEventListener('load', logVisitor);
+
+  // ඔයාගේ Website එකේ Appointment Form එක Submit කරද්දී මේ function එක call කරන්න:
+  // උදා: saveAppointment("Kamal", "0771234567", "KDH Van", "2026-12-15", "Hybrid Battery Check");
+  function saveAppointment(name, phone, vehicle, date, service) {
+    db.ref('website_appointments').push({
+      name: name,
+      phone: phone,
+      vehicle: vehicle,
+      date: date,
+      service: service,
+      status: "Pending",
+      createdAt: new Date().toLocaleString()
+    }).then(() => {
+      alert("Appointment සාර්ථකව යොමු කළා!");
+    });
+  }
+</script>
 </body>
 </html>
